@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01. What is AI | Namaste AI Alternatives</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="hero">
+  <span class="badge">Season 1 - Inside the Mind Of AI</span>
+  <h1 style="font-size:1.4rem">Namaste AI - Free Learning Alternatives</h1>
+  <nav class="toc" id="toc"></nav>
+</header>
+
+<main class="wrap">
+  <div class="crumb"><a href="index.html">Season 1</a><span class="sep">/</span><span id="crumbTopic"></span></div>
+  <div class="topic-head">
+    <span class="tn" id="pageNum"></span><h1 id="pageTitle"></h1>
+    <p class="overview" id="overview"></p>
+  </div>
+  <div class="note-bar">(i) Watch = the exact time range covering this topic (verified from the videos own chapters). Bonus = genuinely useful content beyond the course.</div>
+  <div class="vids" id="vids"></div>
+  <div class="pager">
+    <a href="#" id="prevLink"><span class="dir">&lt; Previous topic</span><span class="lab" id="prevLabel"></span></a>
+    <a href="#" id="nextLink" class="next"><span class="dir">Next topic &gt;</span><span class="lab" id="nextLabel"></span></a>
+  </div>
+</main>
+
+<footer>Built as a free reference for learning AI fundamentals. All videos belong to their respective creators on YouTube.</footer>
+
+<script src="data.js"></script>
+<script>
+const TID = "t7";
+document.addEventListener("DOMContentLoaded", () => {
+  const t = topicById(TID); if (!t) return;
+  document.title = t.num + ". " + t.title + " | Namaste AI Alternatives";
+  document.getElementById("toc").innerHTML = tocLinks(TID);
+  document.getElementById("crumbTopic").textContent = t.title;
+  document.getElementById("pageNum").textContent = t.num;
+  document.getElementById("pageTitle").textContent = t.title;
+  document.getElementById("overview").textContent = t.overview;
+  document.getElementById("vids").innerHTML = t.videos.map(renderVid).join("");
+  const idx = SEASON.topics.findIndex(x => x.id === TID);
+  const prev = idx > 0 ? SEASON.topics[idx - 1] : null;
+  const next = idx < SEASON.topics.length - 1 ? SEASON.topics[idx + 1] : null;
+  document.getElementById("prevLink").href = prev ? `t${idx}.html` : "index.html";
+  document.getElementById("prevLabel").textContent = prev ? prev.shortTitle : "Back to Season home";
+  document.getElementById("nextLink").href = next ? `t${idx + 2}.html` : "index.html";
+  document.getElementById("nextLabel").textContent = next ? next.shortTitle : "Finish - Season 1 complete";
+});
+</script>
+</body>
+</html>
