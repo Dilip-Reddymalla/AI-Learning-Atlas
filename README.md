@@ -1,6 +1,6 @@
 # AI Learning Atlas
 
-A free, self-contained reference site that maps the **Namaste AI** course to curated, verified **free YouTube alternatives** — season by season, lesson by lesson.
+A free, self-contained AI learning atlas with curated, verified **free YouTube learning resources** — organized season by season and lesson by lesson.
 
 Every video is chosen for **recency (2023–2026)**, teaching quality, and relevance, and each card includes:
 - the exact **time range to watch** (▶ Watch)
@@ -13,7 +13,7 @@ Every video is chosen for **recency (2023–2026)**, teaching quality, and relev
 |---|---|---|
 | 1 · Inside the Mind Of AI | 9 | Foundations / how LLMs work |
 | 2 · AI Native Software Engineer | 15 | Build "Make My Marriage" with AI |
-| 3 · Building AI Applications | 12 | Build "NamasteVideo.ai" |
+| 3 · Building AI Applications | 12 | Build an AI video generator |
 | 4 · Giving AI Knowledge (RAG) | 13 | Retrieval-Augmented Generation |
 | 5 · From Chatbots to AI Agents | 16 | Agents, MCP, tool calling, capstones |
 | (Bonus) Career Upskilling | 5 | Salary, resume, branding, LinkedIn, AI interview |

@@ -1,86 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Namaste AI — Free Alternatives | Course Outline</title>
-<link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-<header class="hero">
-  <span class="badge">Namaste AI · Course Outline</span>
-  <h1>Namaste AI — Free Learning Alternatives</h1>
-  <p class="sub">The full course mapped out by season. <b>Season 1</b> is fully built with verified free-video alternatives (click any topic). The other seasons are planned — their real lesson outline is shown below, and we'll add free alternatives season by season.</p>
-  <nav class="toc" id="toc"></nav>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Learning Atlas | Course Outline</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <span class="badge">AI Learning Atlas · Course Outline</span>
+      <h1>AI Learning Atlas</h1>
+      <p class="sub">
+        Explore curated AI learning resources, verified video recommendations,
+        and track your progress across every season.
+      </p>
+      <nav class="toc" id="toc"></nav>
+    </header>
 
-<main class="wrap">
-  <div class="outline" id="outline"></div>
-</main>
+    <main class="wrap">
+      <div class="outline" id="outline"></div>
+    </main>
 
-<footer>Built as a free reference for learning AI fundamentals. All videos belong to their respective creators on YouTube.</footer>
+    <footer>
+      Built as a free reference for learning AI fundamentals. All videos belong
+      to their respective creators on YouTube.
+    </footer>
 
-<script src="data.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  const statusLabel = { done: "Done", pending: "Planned", coming: "Coming soon" };
+    <script src="data.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const statusLabel = {
+          done: "Done",
+          pending: "Planned",
+          coming: "Coming soon",
+        };
 
-  const outline = COURSE.map(s => {
-    const rows = s.lessons.map(l => {
-      const kind = l.kind ? `<span class="ltag">${esc(l.kind)}</span>` : "";
-      const dur = l.dur ? `<span class="ldur">${esc(l.dur)}</span>` : "";
-      let thumb = "";
-      if (l.href) {
-        let vids = null;
-        if (l.href.startsWith("t")) {
-          const n = parseInt(l.href.slice(1), 10);
-          vids = SEASON.topics[n - 1] && SEASON.topics[n - 1].videos;
-        } else if (l.href.startsWith("s2-")) {
-          const n = parseInt(l.href.split("-")[1], 10);
-          vids = SEASON2[n - 1] && SEASON2[n - 1].videos;
-        } else if (l.href.startsWith("s3-")) {
-          const n = parseInt(l.href.split("-")[1], 10);
-          vids = SEASON3[n - 1] && SEASON3[n - 1].videos;
-        } else if (l.href.startsWith("s4-")) {
-          const n = parseInt(l.href.split("-")[1], 10);
-          vids = SEASON4[n - 1] && SEASON4[n - 1].videos;
-        } else if (l.href.startsWith("s5-")) {
-          const n = parseInt(l.href.split("-")[1], 10);
-          vids = SEASON5[n - 1] && SEASON5[n - 1].videos;
-        } else if (l.href.startsWith("bonus-")) {
-          const n = parseInt(l.href.split("-")[1], 10);
-          vids = SEASON6[n - 1] && SEASON6[n - 1].videos;
-        }
-        const id = vids && vids[0] ? ((vids[0].url.match(/v=([A-Za-z0-9_-]+)/) || [])[1] || "") : "";
-        if (id) thumb = `<img class="rowthumb" src="images/${id}.jpg" alt="" loading="lazy">`;
-      }
-      const title = l.href ? `<a href="${esc(l.href)}">${esc(l.title)}</a>` : `<span class="ltitle">${esc(l.title)}</span>`;
-      return `<div class="lesson-row ${l.href ? 'ready' : ''}"><span class="lno"></span>${thumb}${title}${kind}${dur}</div>`;
-    }).join("");
+        const outline = COURSE.map((s) => {
+          const rows = s.lessons
+            .map((l) => {
+              const kind = l.kind
+                ? `<span class="ltag">${esc(l.kind)}</span>`
+                : "";
+              const dur = l.dur
+                ? `<span class="ldur">${esc(l.dur)}</span>`
+                : "";
+              let thumb = "";
+              if (l.href) {
+                let vids = null;
+                if (l.href.startsWith("t")) {
+                  const n = parseInt(l.href.slice(1), 10);
+                  vids = SEASON.topics[n - 1] && SEASON.topics[n - 1].videos;
+                } else if (l.href.startsWith("s2-")) {
+                  const n = parseInt(l.href.split("-")[1], 10);
+                  vids = SEASON2[n - 1] && SEASON2[n - 1].videos;
+                } else if (l.href.startsWith("s3-")) {
+                  const n = parseInt(l.href.split("-")[1], 10);
+                  vids = SEASON3[n - 1] && SEASON3[n - 1].videos;
+                } else if (l.href.startsWith("s4-")) {
+                  const n = parseInt(l.href.split("-")[1], 10);
+                  vids = SEASON4[n - 1] && SEASON4[n - 1].videos;
+                } else if (l.href.startsWith("s5-")) {
+                  const n = parseInt(l.href.split("-")[1], 10);
+                  vids = SEASON5[n - 1] && SEASON5[n - 1].videos;
+                } else if (l.href.startsWith("bonus-")) {
+                  const n = parseInt(l.href.split("-")[1], 10);
+                  vids = SEASON6[n - 1] && SEASON6[n - 1].videos;
+                }
+                const id =
+                  vids && vids[0]
+                    ? (vids[0].url.match(/v=([A-Za-z0-9_-]+)/) || [])[1] || ""
+                    : "";
+                if (id)
+                  thumb = `<img class="rowthumb" src="images/${id}.jpg" alt="" loading="lazy">`;
+              }
+              const title = l.href
+                ? `<a href="${esc(l.href)}">${esc(l.title)}</a>`
+                : `<span class="ltitle">${esc(l.title)}</span>`;
+              const topicId = l.href ? topicIdForHref(l.href) : null;
+              const completed = topicId && isTopicDone(topicId);
+              return `<div class="lesson-row ${l.href ? "ready" : ""} ${completed ? "completed" : ""}"><span class="lno"></span>${thumb}${title}${kind}${dur}${completed ? '<span class="lesson-done" aria-label="Completed">✓ Done</span>' : ""}</div>`;
+            })
+            .join("");
 
-    return `
-    <details class="season" id="s${s.num}">
+          const progress = seasonProgress(s);
+          return `
+    <details class="season ${progress.done ? "completed" : ""}" id="s${s.num}">
       <summary class="season-head">
         <span class="season-num">${s.num}</span>
         <span class="season-name">Season ${s.num} — ${esc(s.name)}</span>
         <span class="season-cover">${esc(s.cover)}</span>
-        <span class="sbadge ${s.status}">${statusLabel[s.status]}</span>
+        <span class="season-progress">${progress.completed}/${progress.total} topics</span>
+        <span class="sbadge ${progress.done ? "done" : "progress"}">${progress.done ? "Completed" : progress.completed ? "In progress" : "Not started"}</span>
+        <span class="season-progress-track" role="progressbar" aria-label="Season ${s.num} completion" aria-valuemin="0" aria-valuemax="${progress.total}" aria-valuenow="${progress.completed}"><span style="width: ${progress.total ? (progress.completed / progress.total) * 100 : 0}%"></span></span>
       </summary>
       <div class="season-body">${rows}</div>
     </details>`;
-  }).join("");
-  document.getElementById("outline").innerHTML = outline;
+        }).join("");
+        document.getElementById("outline").innerHTML = outline;
 
-  // Header nav: click a season number → scroll to it and open it
-  document.getElementById("toc").innerHTML = COURSE.map(s => `<a href="#s${s.num}" data-season="s${s.num}">${s.num}</a>`).join("");
-  document.querySelectorAll("#toc a[data-season]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      const el = document.getElementById(a.getAttribute("data-season"));
-      if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    });
-  });
-});
-</script>
-</body>
+        // Header nav: click a season number → scroll to it and open it
+        document.getElementById("toc").innerHTML = COURSE.map(
+          (s) => `<a href="#s${s.num}" data-season="s${s.num}">${s.num}</a>`,
+        ).join("");
+        document.querySelectorAll("#toc a[data-season]").forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            const el = document.getElementById(a.getAttribute("data-season"));
+            if (el) {
+              el.open = true;
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
 </html>
